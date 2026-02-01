@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="number" name="num" id="num" placeholder="enter a num" />
+    <button id="btn">create square</button>
+    <div id="container"></div>
+
+    <script>
+      const size = document.getElementById('num');
+      const container = document.getElementById('container');
+      const btn = document.getElementById('btn');
+      function getRandomColor() {
+        let letters = '0123456789ABCDEF';
+        let color = '#';
+        for (var i = 0; i < 3; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+      btn.addEventListener('click', () => {
+        container.innerHTML = '';
+        for (let i = 0; i < size.value; i++) {
+          const newDiv = document.createElement('div');
+          newDiv.id = i + 1;
+          newDiv.style.background = 'silver';
+          newDiv.innerHTML = i + 1;
+          newDiv.style.width = '30px';
+          newDiv.style.height = '30px';
+          newDiv.style.background = getRandomColor();
+          container.appendChild(newDiv);
+          newDiv.addEventListener('click', () => {
+            var element = document.getElementById(i);
+            element.parentNode.removeChild(element);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
